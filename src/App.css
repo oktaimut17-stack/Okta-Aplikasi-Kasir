@@ -1,0 +1,1443 @@
+.app-shell { /* Kerangka utama dan warna tema yang dipakai seluruh tampilan kasir. */
+  --green: #238263;
+  --green-dark: #17684f;
+  --green-soft: #eaf5f0;
+  --ink: #1f2c27;
+  --muted: #8a9690;
+  --line: #edf0ed;
+  display: flex;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #f8faf8;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.sidebar { /* Susun navigasi dan profil kasir pada sisi kiri layar. */
+  width: 232px;
+  flex: 0 0 232px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 18px;
+  background: #fff;
+  border-right: 1px solid #eef0ed;
+  box-sizing: border-box;
+}
+
+.brand { /* Tampilkan identitas merek di bagian atas navigasi. */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 8px 48px;
+  color: #23352d;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--green);
+  border-radius: 11px 11px 11px 4px;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.brand-light {
+  color: var(--green);
+}
+
+.sidebar-label {
+  margin: 0 12px 12px;
+  color: #a4ada8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+}
+
+.side-nav { /* Tata tautan navigasi secara vertikal. */
+  display: grid;
+  gap: 5px;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 43px;
+  padding: 0 12px;
+  color: #77827c;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.nav-link:hover {
+  color: var(--green-dark);
+  background: #f6f9f7;
+}
+
+.nav-link.active {
+  color: var(--green-dark);
+  background: #edf6f1;
+  font-weight: 700;
+}
+
+.nav-icon {
+  width: 18px;
+  color: #8d9992;
+  font-size: 17px;
+  text-align: center;
+}
+
+.active .nav-icon {
+  color: var(--green);
+}
+
+.nav-indicator {
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.sidebar-bottom { /* Jaga kartu bantuan dan profil tetap di bawah bilah. */
+  margin-top: auto;
+}
+
+.help-card { /* Gaya kartu bantuan untuk kasir. */
+  margin: 0 2px 22px;
+  padding: 15px 13px 13px;
+  background: #f6f9f6;
+  border: 1px solid #edf2ed;
+  border-radius: 10px;
+}
+
+.help-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  margin-bottom: 12px;
+  place-items: center;
+  color: var(--green);
+  background: #e4f1e9;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.help-card strong {
+  font-size: 11px;
+}
+
+.help-card p {
+  margin: 5px 0 12px;
+  color: #8b9690;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.help-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 9px;
+  color: #52635a;
+  background: #fff;
+  border: 1px solid #ebefeb;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.help-button span {
+  color: var(--green);
+}
+
+.user-profile { /* Tata avatar dan identitas pengguna aktif. */
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 4px 0;
+  border-top: 1px solid #eff1ef;
+}
+
+.avatar,
+.top-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #6a5844;
+  background: #f0dfc9;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.avatar {
+  width: 31px;
+  height: 31px;
+}
+
+.user-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.user-copy strong {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-copy span {
+  color: #99a29d;
+  font-size: 9px;
+}
+
+.more-button {
+  padding: 2px 5px;
+  color: #8d9892;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.user-profile .more-button {
+  margin-left: auto;
+}
+
+.main-content { /* Isi halaman utama mengisi ruang di samping navigasi. */
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar { /* Bilah atas berisi breadcrumb, status toko, dan akun. */
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px;
+  background: #fff;
+  border-bottom: 1px solid #eef0ed;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #98a29c;
+  font-size: 11px;
+}
+
+.breadcrumb-slash {
+  color: #c9cfcb;
+}
+
+.breadcrumb strong {
+  color: #46534b;
+  font-weight: 650;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.store-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  color: #4a8062;
+  background: #f1f8f2;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: #54ae75;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #dcefe1;
+}
+
+.icon-button {
+  position: relative;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #68756e;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.notification-button span {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  background: #e29a62;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+
+.top-avatar {
+  width: 30px;
+  height: 30px;
+}
+
+.page-content { /* Batasi lebar dan atur jarak konten halaman. */
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 38px 20px;
+}
+
+.page-heading { /* Sejajarkan judul halaman dan tombol pesanan baru. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #929e97;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.05px;
+}
+
+.heading-dot {
+  padding: 0 4px;
+  color: #c2cac4;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #24352c;
+  font-size: 26px;
+  font-weight: 720;
+  letter-spacing: -0.9px;
+  line-height: 1.25;
+}
+
+.page-heading h1 span {
+  font-size: 21px;
+}
+
+.heading-caption {
+  margin: 6px 0 0;
+  color: #8c9891;
+  font-size: 11px;
+}
+
+.order-button { /* Tombol untuk memulai pesanan baru. */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  background: var(--green);
+  border: 0;
+  border-radius: 7px;
+  box-shadow: 0 3px 8px #23826320;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.order-button:hover,
+.pay-button:not(:disabled):hover {
+  background: var(--green-dark);
+}
+
+.order-button:active,
+.pay-button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.order-button span {
+  font-size: 16px;
+  line-height: 12px;
+}
+
+.register-layout { /* Bagi area kerja menjadi katalog produk dan ringkasan pesanan. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 342px;
+  align-items: start;
+  gap: 19px;
+}
+
+.product-panel, /* Panel putih katalog dan checkout dengan batas halus. */
+.checkout-panel {
+  background: #fff;
+  border: 1px solid #edf0ed;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px #1d382508;
+}
+
+.product-panel {
+  min-height: 640px;
+  padding: 21px 21px 16px;
+}
+
+.section-heading, /* Samakan tata letak judul pada kedua panel. */
+.checkout-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.section-heading h2,
+.checkout-heading h2 {
+  margin: 0;
+  color: #29372f;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+
+.section-heading p,
+.checkout-heading p {
+  margin: 5px 0 0;
+  color: #929c96;
+  font-size: 10px;
+}
+
+.product-count {
+  padding: 5px 8px;
+  color: #76827a;
+  background: #f6f8f6;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.search-box { /* Kolom pencarian produk beserta pintasan visual. */
+  height: 37px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 0 10px;
+  background: #fbfcfb;
+  border: 1px solid #e9ede9;
+  border-radius: 6px;
+}
+
+.search-icon {
+  color: #9aa59e;
+  font-size: 19px;
+  line-height: 1;
+  transform: rotate(-20deg);
+}
+
+.search-box input {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  color: #37463d;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 10px;
+}
+
+.search-box input::placeholder {
+  color: #a6afaa;
+}
+
+.search-box kbd {
+  padding: 2px 5px;
+  color: #9ca59f;
+  background: #f3f5f3;
+  border: 1px solid #e9ece9;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 8px;
+}
+
+.category-tabs { /* Tata pilihan kategori produk. */
+  display: flex;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.category-tab {
+  padding: 7px 12px;
+  color: #87928b;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 550;
+  transition: all 150ms ease;
+}
+
+.category-tab:hover {
+  color: var(--green);
+  background: #f6faf7;
+}
+
+.category-tab.selected {
+  color: var(--green-dark);
+  background: #edf6f1;
+  border-color: #e3f0e8;
+  font-weight: 700;
+}
+
+.product-grid { /* Susun kartu produk dalam kisi responsif. */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product-card { /* Kartu produk dapat dipilih untuk menambahkannya ke keranjang. */
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #edf0ed;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.product-card:hover {
+  border-color: #c6dfd0;
+  box-shadow: 0 5px 14px #29553c0d;
+  transform: translateY(-2px);
+}
+
+.product-card:focus-visible,
+.category-tab:focus-visible,
+.quantity-control button:focus-visible,
+.pay-button:focus-visible,
+.order-button:focus-visible {
+  outline: 2px solid #59a17c;
+  outline-offset: 2px;
+}
+
+.product-art { /* Area ilustrasi dan latar warna setiap produk. */
+  position: relative;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.product-art::before,
+.product-art::after {
+  position: absolute;
+  content: '';
+  border-radius: 50%;
+}
+
+.product-art::before {
+  width: 92px;
+  height: 92px;
+  background: #ffffff60;
+  transform: translate(32px, 30px);
+}
+
+.product-art::after {
+  width: 46px;
+  height: 46px;
+  background: #ffffff3d;
+  transform: translate(-69px, -39px);
+}
+
+.product-emoji {
+  z-index: 1;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  filter: drop-shadow(0 6px 4px #31231320);
+  font-size: 39px;
+  transition: transform 180ms ease;
+}
+
+.product-card:hover .product-emoji {
+  transform: scale(1.09) rotate(-4deg);
+}
+
+.coffee { background: #f0e2d4; } /* Warna latar khusus tiap ilustrasi produk. */
+.matcha { background: #e4edcf; }
+.croissant { background: #f4e4cb; }
+.chocolate { background: #eed9d1; }
+.muffin { background: #eee2ef; }
+.lemon { background: #f5edc7; }
+.avocado { background: #e1ecd7; }
+.donut { background: #f1dce0; }
+
+.product-quantity {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  color: #fff;
+  background: var(--green);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.add-product {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  color: var(--green);
+  background: #ffffffed;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.product-card:hover .add-product {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-info { /* Nama, kategori, harga, dan stok pada kartu produk. */
+  display: grid;
+  gap: 5px;
+  padding: 10px 10px 11px;
+}
+
+.product-category {
+  color: #a0aaa4;
+  font-size: 8px;
+}
+
+.product-info > strong {
+  overflow: hidden;
+  color: #344239;
+  font-size: 10px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.product-bottom > strong {
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stock-label {
+  color: #a3aca6;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.empty-products { /* Pesan saat pencarian tidak menemukan produk. */
+  grid-column: 1 / -1;
+  display: grid;
+  min-height: 225px;
+  align-content: center;
+  justify-items: center;
+  color: #8e9a92;
+  text-align: center;
+}
+
+.empty-products > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  place-items: center;
+  color: var(--green);
+  background: #eff6f1;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.empty-products strong {
+  color: #536159;
+  font-size: 11px;
+}
+
+.empty-products p {
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.catalog-note { /* Catatan stok pada bagian bawah katalog. */
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 13px;
+  color: #9aa49e;
+  border-top: 1px solid #f0f2f0;
+  font-size: 9px;
+}
+
+.catalog-note span {
+  color: #8eaf91;
+}
+
+.checkout-panel { /* Panel keranjang dan proses pembayaran. */
+  padding: 20px 19px 15px;
+}
+
+.checkout-heading {
+  align-items: center;
+}
+
+.checkout-heading p {
+  margin-top: 6px;
+}
+
+.order-id {
+  margin-left: 4px;
+  padding: 3px 5px;
+  color: #859189;
+  background: #f5f7f5;
+  border-radius: 4px;
+  font-size: 8px;
+}
+
+.order-meta { /* Identitas pelanggan untuk transaksi yang sedang berlangsung. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 10px 9px;
+  background: #fbfcfb;
+  border: 1px solid #edf0ed;
+  border-radius: 6px;
+  color: #68756d;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.meta-icon {
+  margin-right: 6px;
+  color: #8b9b90;
+  font-size: 13px;
+}
+
+.change-customer {
+  padding: 0;
+  color: var(--green);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.cart-title { /* Judul dan jumlah item di dalam keranjang. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 21px;
+  color: #49564e;
+  font-size: 10px;
+}
+
+.cart-title strong {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cart-title > span {
+  color: #9aa49e;
+  font-size: 9px;
+}
+
+.cart-list { /* Daftar barang dengan tinggi terbatas dan gulir mandiri. */
+  max-height: 220px;
+  min-height: 169px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.empty-cart { /* Panduan saat belum ada barang yang dimasukkan. */
+  min-height: 169px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  color: #a0aaa4;
+  text-align: center;
+}
+
+.empty-cart-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 10px;
+  place-items: center;
+  background: #f5f8f5;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.empty-cart strong {
+  color: #728078;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.empty-cart p {
+  max-width: 190px;
+  margin: 5px 0 0;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.cart-item { /* Satu baris produk pada ringkasan keranjang. */
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0f2f0;
+}
+
+.cart-item-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 7px;
+  font-size: 18px;
+}
+
+.cart-item-details {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cart-item-details strong {
+  overflow: hidden;
+  color: #46544b;
+  font-size: 9px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-item-details span {
+  color: #89958d;
+  font-size: 9px;
+}
+
+.quantity-control { /* Kontrol untuk mengubah jumlah barang. */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px;
+  border: 1px solid #e9ede9;
+  border-radius: 5px;
+}
+
+.quantity-control button {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #6c7d72;
+  background: #f6f8f6;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.quantity-control button:hover {
+  color: var(--green-dark);
+  background: #eaf5ef;
+}
+
+.quantity-control span {
+  min-width: 9px;
+  color: #4d5b52;
+  font-size: 9px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.add-note-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 0;
+  color: #859189;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #edf0ed;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+}
+
+.add-note-button span {
+  color: #789c84;
+  font-size: 14px;
+}
+
+.summary { /* Rincian subtotal, diskon, dan total pembayaran. */
+  display: grid;
+  gap: 11px;
+  padding: 14px 0 13px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #859089;
+  font-size: 9px;
+}
+
+.summary-row > strong {
+  color: #45534a;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.summary-count {
+  color: #a5aea8;
+  font-size: 8px;
+}
+
+.add-discount {
+  padding: 0;
+  color: var(--green);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.total-row {
+  padding-top: 11px;
+  border-top: 1px dashed #e8ece8;
+}
+
+.summary-row.total-row > strong {
+  color: #35453b;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.payment-section { /* Input uang diterima, nominal cepat, dan kembalian. */
+  padding: 13px 0 11px;
+}
+
+.payment-section > label {
+  display: block;
+  margin-bottom: 7px;
+  color: #68756d;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.payment-input-wrap { /* Bingkai input nominal pembayaran. */
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e6ebe7;
+  border-radius: 6px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.payment-input-wrap:focus-within {
+  border-color: #90bda0;
+  box-shadow: 0 0 0 3px #23826312;
+}
+
+.payment-input-wrap > span {
+  color: #829087;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.payment-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: #38473e;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 10px;
+}
+
+.payment-input-wrap input::placeholder {
+  color: #b0b8b2;
+}
+
+.payment-input-wrap input::-webkit-inner-spin-button,
+.payment-input-wrap input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.quick-payments { /* Pilihan nominal pembayaran yang sering digunakan. */
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.quick-payments button {
+  flex: 1;
+  padding: 6px 3px;
+  color: #6c8173;
+  background: #f6f9f6;
+  border: 1px solid #edf1ed;
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.quick-payments button:hover:not(:disabled) {
+  color: var(--green-dark);
+  background: #edf6f0;
+  border-color: #dcece1;
+}
+
+.quick-payments button:disabled {
+  color: #b6beb8;
+  cursor: not-allowed;
+}
+
+.change-row { /* Tampilkan jumlah kembalian dari pembayaran pelanggan. */
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: #89948d;
+  font-size: 9px;
+}
+
+.change-row strong {
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.change-row strong.change-pending {
+  color: #a1aaa4;
+}
+
+.pay-button { /* Tombol untuk menyelesaikan pembayaran. */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  color: #fff;
+  background: var(--green);
+  border: 0;
+  border-radius: 7px;
+  box-shadow: 0 3px 8px #23826320;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  transition: background 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.pay-button > span:last-child {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pay-button b {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.pay-button:disabled {
+  color: #a8b2ab;
+  background: #eff2ef;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.payment-warning {
+  margin: 7px 0 0;
+  color: #bf7655;
+  font-size: 9px;
+}
+
+.secure-note { /* Informasi keamanan transaksi di bawah tombol pembayaran. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 11px 0 0;
+  color: #a0aaa3;
+  font-size: 8px;
+}
+
+.secure-note span {
+  color: #7ca287;
+}
+
+.page-footer { /* Tautan bantuan dan informasi hak cipta. */
+  display: flex;
+  justify-content: space-between;
+  margin-top: 17px;
+  color: #a1aaa4;
+  font-size: 9px;
+}
+
+.page-footer a {
+  color: #6f9c7d;
+  text-decoration: none;
+}
+
+.page-footer a:hover {
+  text-decoration: underline;
+}
+
+.modal-backdrop { /* Lapisan latar yang memusatkan dialog hasil transaksi. */
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #14251dc0;
+  backdrop-filter: blur(3px);
+}
+
+.receipt-modal { /* Kartu konfirmasi yang menampilkan hasil pembayaran. */
+  width: min(100%, 370px);
+  padding: 29px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px #10221935;
+  text-align: center;
+  animation: receipt-in 180ms ease-out;
+}
+
+@keyframes receipt-in { /* Animasi masuk singkat untuk dialog pembayaran. */
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.receipt-success { /* Ikon penanda bahwa transaksi berhasil. */
+  width: 48px;
+  height: 48px;
+  display: grid;
+  margin: 0 auto 15px;
+  place-items: center;
+  color: #fff;
+  background: #4b9b68;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #eaf5ed;
+  font-size: 23px;
+}
+
+.receipt-modal .eyebrow {
+  margin-top: 19px;
+  color: #65a078;
+}
+
+.receipt-modal h2 {
+  margin: 0;
+  color: #26372e;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+
+.receipt-caption {
+  margin: 7px 0 19px;
+  color: #919c95;
+  font-size: 11px;
+}
+
+.receipt-details {
+  display: grid;
+  gap: 12px;
+  padding: 15px;
+  background: #f8faf8;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.receipt-details > div {
+  display: flex;
+  justify-content: space-between;
+  color: #829087;
+  font-size: 10px;
+}
+
+.receipt-details strong {
+  color: #425148;
+  font-size: 10px;
+}
+
+.receipt-details .receipt-change {
+  padding-top: 11px;
+  border-top: 1px dashed #dfe7e0;
+}
+
+.receipt-details .receipt-change strong {
+  color: var(--green-dark);
+}
+
+.receipt-close {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+@media (min-width: 1500px) { /* Tambah ruang tepi pada layar desktop lebar. */
+  .page-content {
+    padding-right: 52px;
+    padding-left: 52px;
+  }
+}
+
+@media (max-width: 1100px) { /* Sesuaikan lebar panel dan kisi untuk tablet. */
+  .sidebar {
+    width: 200px;
+    flex-basis: 200px;
+  }
+
+  .page-content {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .topbar {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .register-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 14px;
+  }
+
+  .product-panel {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) { /* Susun panel secara vertikal pada layar menengah. */
+  .sidebar {
+    width: 64px;
+    flex-basis: 64px;
+    align-items: center;
+    padding: 20px 8px 12px;
+  }
+
+  .brand {
+    margin: 0 0 38px;
+  }
+
+  .brand > span:last-child,
+  .sidebar-label,
+  .nav-link:not(.active),
+  .nav-link.active {
+    font-size: 0;
+  }
+
+  .side-nav {
+    width: 100%;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-icon {
+    font-size: 17px;
+  }
+
+  .nav-indicator,
+  .help-card,
+  .user-copy,
+  .user-profile .more-button {
+    display: none;
+  }
+
+  .user-profile {
+    justify-content: center;
+    padding: 12px 0 0;
+  }
+
+  .register-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-panel {
+    min-height: 0;
+  }
+
+  .checkout-panel {
+    max-width: none;
+  }
+
+  .cart-list {
+    max-height: 280px;
+  }
+
+  .topbar {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .page-content {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 520px) { /* Ringkas navigasi dan kartu untuk ponsel. */
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    height: 54px;
+    padding: 0 15px;
+  }
+
+  .topbar-actions {
+    gap: 11px;
+  }
+
+  .page-content {
+    padding: 22px 13px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+  }
+
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .heading-caption {
+    max-width: 220px;
+    font-size: 10px;
+  }
+
+  .order-button {
+    padding: 9px 10px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .product-panel {
+    padding: 17px 12px 13px;
+  }
+
+  .product-grid {
+    gap: 8px;
+  }
+
+  .product-art {
+    height: 86px;
+  }
+
+  .product-info {
+    padding: 8px 7px 9px;
+  }
+
+  .product-info > strong {
+    font-size: 9px;
+  }
+
+  .stock-label {
+    display: none;
+  }
+
+  .checkout-panel {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .page-footer {
+    gap: 10px;
+    font-size: 8px;
+  }
+}

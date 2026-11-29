@@ -1,0 +1,35 @@
+:root { /* Pengaturan huruf dan warna dasar aplikasi. */
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #1f2c27;
+  background: #f8faf8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { /* Gunakan perhitungan ukuran kotak yang konsisten. */
+  box-sizing: border-box;
+}
+
+body { /* Atur batas minimum halaman dan hilangkan margin bawaan browser. */
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button, /* Samakan jenis huruf kontrol dengan isi aplikasi. */
+input {
+  font-family: inherit;
+}
+
+button { /* Hilangkan sorotan sentuh bawaan pada perangkat seluler. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection { /* Warna teks ketika pengguna menyeleksi konten. */
+  color: #174e3c;
+  background: #cce5d5;
+}
